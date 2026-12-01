@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { Lock, Dumbbell, LogIn, QrCode } from 'lucide-react';
+import { Dumbbell, LogIn, QrCode } from 'lucide-react';
 import { api } from '../api.js';
 
 export default function LoginPage({ onLogin, onOpenKiosk }) {
-  const [username, setUsername] = useState('admin');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -72,16 +72,11 @@ export default function LoginPage({ onLogin, onOpenKiosk }) {
           </button>
         </form>
 
-        <div style={{ marginTop: 16, padding: '10px 12px', borderRadius: 8, background: '#f8fafc', border: '1px solid var(--border)', fontSize: 12, color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: 8 }}>
-          <Lock size={14} />
-          <span>Default Login: <strong>admin</strong> / Password: <strong>admin123</strong> (changeable in Settings)</span>
-        </div>
-
         <button
           type="button"
           className="btn btn-secondary"
           onClick={onOpenKiosk}
-          style={{ width: '100%', marginTop: 12 }}
+          style={{ width: '100%', marginTop: 14 }}
         >
           <QrCode size={15} /> Open Member Self-Service Kiosk
         </button>
